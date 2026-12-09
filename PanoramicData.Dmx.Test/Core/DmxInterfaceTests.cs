@@ -48,6 +48,8 @@ public class DmxInterfaceTests
 	{
 		var driver = new FakeDriver(1);
 		driver.FailingSends.Add(1);
+		using var gate = new ManualResetEventSlim();
+		driver.SendGate = gate;
 		var states = new List<DmxConnectionState>();
 		var dmx = Create(driver, new DmxInterfaceOptions { ReconnectDelay = TimeSpan.FromMilliseconds(1) });
 		dmx.StateChanged += (_, e) =>
@@ -59,6 +61,7 @@ public class DmxInterfaceTests
 
 			throw new InvalidOperationException("handler bug");
 		};
+		gate.Set();
 
 		SpinWait.SpinUntil(() => dmx.ReconnectCount == 1 && dmx.FramesSent >= 2, Patience).Should().BeTrue();
 		dmx.Dispose();
@@ -72,6 +75,8 @@ public class DmxInterfaceTests
 	{
 		var driver = new FakeDriver(1);
 		driver.FailingSends.Add(0);
+		using var gate = new ManualResetEventSlim();
+		driver.SendGate = gate;
 		var dmx = Create(driver, new DmxInterfaceOptions { ReconnectDelay = TimeSpan.FromMinutes(1) });
 		using var disposedFromHandler = new ManualResetEventSlim();
 		dmx.StateChanged += (sender, e) =>
@@ -82,6 +87,7 @@ public class DmxInterfaceTests
 				disposedFromHandler.Set();
 			}
 		};
+		gate.Set();
 
 		disposedFromHandler.Wait(Patience, TestContext.Current.CancellationToken).Should().BeTrue();
 		SpinWait.SpinUntil(() => driver.IsDisposed, Patience).Should().BeTrue();
