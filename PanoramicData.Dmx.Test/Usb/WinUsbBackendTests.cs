@@ -79,7 +79,7 @@ public class WinUsbBackendTests
 	[Fact]
 	public void Enumerate_AnInstanceIdEndingInASeparator_HasNoSerialNumber()
 	{
-		_api.Nodes.Add(new WindowsDeviceNode([@"USB\VID_15E4&PID_005A"], @"USB\VID_15E4&PID_005A\", "Friendly", null, ZadigGuid, null));
+		_api.Nodes.Add(new WindowsDeviceNode([@"USB\VID_15E4&PID_005A"], "USB\\VID_15E4&PID_005A\\", "Friendly", null, ZadigGuid, null));
 		_api.Paths[new Guid(ZadigGuid)] = [MicroPath];
 
 		var device = new WinUsbBackend(_api).Enumerate(Query).Should().ContainSingle().Subject;

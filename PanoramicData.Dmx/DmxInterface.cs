@@ -76,9 +76,15 @@ public sealed class DmxInterface : IDisposable
 
 	private void RaiseStateChanged(DmxConnectionState state, Exception? error)
 	{
+		var handler = StateChanged;
+		if (handler is null)
+		{
+			return;
+		}
+
 		try
 		{
-			StateChanged?.Invoke(this, new DmxStateChangedEventArgs(state, error));
+			handler(this, new DmxStateChangedEventArgs(state, error));
 		}
 		catch (Exception ex) when (ex is not OutOfMemoryException)
 		{
