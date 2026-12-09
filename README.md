@@ -4,8 +4,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![.NET 11.0](https://img.shields.io/badge/.NET-11.0-512BD4.svg)](https://dotnet.microsoft.com/)
 [![CI](https://github.com/panoramicdata/PanoramicData.Dmx/actions/workflows/ci.yml/badge.svg)](https://github.com/panoramicdata/PanoramicData.Dmx/actions/workflows/ci.yml)
-[![Codacy Badge](https://app.codacy.com/project/badge/Grade/CODACY_BADGE_ID)](https://app.codacy.com/gh/panoramicdata/PanoramicData.Dmx/dashboard)
-[![Codacy Coverage](https://app.codacy.com/project/badge/Coverage/CODACY_BADGE_ID)](https://app.codacy.com/gh/panoramicdata/PanoramicData.Dmx/dashboard)
+[![Codacy Badge](https://app.codacy.com/project/badge/Grade/eb16aebcbba04cdca78b0073f67aeed8)](https://app.codacy.com/gh/panoramicdata/PanoramicData.Dmx/dashboard)
+[![Codacy Coverage](https://app.codacy.com/project/badge/Coverage/eb16aebcbba04cdca78b0073f67aeed8)](https://app.codacy.com/gh/panoramicdata/PanoramicData.Dmx/dashboard)
 
 > **Need help with APIs or .NET?** Panoramic Data are experts in APIs and .NET, and we can help with your development. [Contact us](https://www.panoramicdata.com/contact-us) or see our [software services](https://www.panoramicdata.com/services/software).
 
