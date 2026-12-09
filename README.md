@@ -95,8 +95,8 @@ The interface needs a driver that WinUSB can open. Either:
   interface, choose WinUSB, then Replace Driver.
 
 The library finds the device by its USB vendor and product ID, then reads the interface GUID that the bound driver
-registered, so it works with either driver and needs no configuration. On a Control One, which is a composite device,
-do not replace the composite parent's driver; bind only interface 0.
+registered, so it works with either driver and needs no configuration. The Control One has not been tried with Zadig: if
+Zadig lists more than one entry for it, bind the one for interface 0 (`MI_00`), which carries DMX.
 
 ### Linux
 
@@ -164,7 +164,8 @@ dmx.StateChanged += (_, e) => Console.WriteLine($"DMX {e.State}: {e.Error?.Messa
 Console.WriteLine($"{dmx.State}, {dmx.FramesSent} frames, {dmx.ReconnectCount} reconnects, last error: {dmx.LastError?.Message}");
 ```
 
-`StateChanged` is raised on the refresher thread, so handlers must return quickly. Disposing stops the thread, sends
+`StateChanged` is raised on the refresher thread, so handlers must return quickly. The thread starts inside `Open`, so a change
+can happen before you subscribe: read `State` after subscribing. Disposing stops the thread, sends
 three all-zero frames to every universe (unless `BlackoutOnClose` is false) and closes the device.
 
 ## Errors
