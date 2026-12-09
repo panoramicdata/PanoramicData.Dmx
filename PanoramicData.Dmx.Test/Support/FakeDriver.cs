@@ -48,8 +48,12 @@ internal sealed class FakeDriver(int universeCount) : IDmxDriver
 		Connects++;
 	}
 
+	/// <summary>When set, sends wait for it, so a test can subscribe to events before the first send.</summary>
+	public ManualResetEventSlim? SendGate { get; set; }
+
 	public void Send(int universe, ReadOnlySpan<byte> slots)
 	{
+		SendGate?.Wait();
 		var attempt = SendAttempts++;
 		if (FailingSends.Contains(attempt))
 		{
